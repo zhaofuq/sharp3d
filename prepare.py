@@ -1,4 +1,5 @@
-"""Reconstruct the da3-cross inference state using the original base weights."""
+"""Prepare Sharp3D weights from separate sources or a single inference checkpoint."""
+import argparse
 import hashlib
 from pathlib import Path
 
@@ -24,7 +25,16 @@ def fetch(repo, name, digest):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--single", action="store_true",
+                        help="Download the ready-to-use research checkpoint instead of assembling it.")
+    args = parser.parse_args()
     ROOT.mkdir(exist_ok=True)
+    if args.single:
+        path = fetch("zhaofq/Sharp3D", "sharp3d.pt",
+                     "30e9cb9399ea38ea78b5c4cb25091062340d9eae3bb24caeb886c2e9ec5017ca")
+        print(f"Verified {path}")
+        return
     head = fetch("zhaofq/Sharp3D", "sharp3d.safetensors",
                  "809fc8ecfcafcb4a2a8f8b82d428dc7aacb835a15204d5135a372d8a28b03ce2")
     da3 = fetch("depth-anything/DA3NESTED-GIANT-LARGE", "model.safetensors",

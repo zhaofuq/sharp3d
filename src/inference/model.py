@@ -3,7 +3,6 @@ from __future__ import annotations
 import contextlib
 import logging
 import os
-from collections import OrderedDict
 from dataclasses import dataclass
 from math import sqrt
 from pathlib import Path
@@ -21,6 +20,7 @@ from da3.model.utils.head_utils import custom_interpolate
 from da3.utils.geometry import affine_inverse
 from da3.utils.io.input_processor import InputProcessor
 
+from inference.load import load_weights
 from sharp import PredictorParams, SharpInitConfig, create_sharp_model
 from sharp.utils.gaussians import (
     Gaussians3D,
@@ -46,32 +46,6 @@ def _resolve_merged_pretrained_path(pretrained_checkpoint: str | None) -> Path |
         p = Path(s).expanduser()
         return p if p.is_absolute() else (Path.cwd() / p).resolve()
     return _repo_root() / "checkpoints" / "checkpoint_pretrained.pt"
-
-
-def _load_merged_model_state(path: Path) -> OrderedDict[str, torch.Tensor]:
-    payload = torch.load(path, map_location="cpu")
-    state = payload["model"] if isinstance(payload, dict) and "model" in payload else payload
-    if not isinstance(state, dict):
-        raise TypeError(f"Expected checkpoint state dict at {path}, got {type(state)}")
-    return OrderedDict(state)
-
-
-def _log_merged_load_result(missing: list[str], unexpected: list[str], merged_path: Path) -> None:
-    LOGGER.info(
-        "Loaded merged pretrained %s (missing=%d, unexpected=%d)",
-        merged_path,
-        len(missing),
-        len(unexpected),
-    )
-    legacy_head_prefix = "sharp.monodepth_model.monodepth_predictor.head."
-    unsupported_missing = [key for key in missing if not key.startswith(legacy_head_prefix)]
-    if unsupported_missing:
-        LOGGER.warning(
-            "Merged checkpoint is missing non-legacy keys; first entries: %s",
-            unsupported_missing[:20],
-        )
-    if unexpected:
-        LOGGER.warning("Merged checkpoint has unexpected keys; first entries: %s", unexpected[:20])
 
 
 def _estimate_default_focal_px(width: int, height: int) -> float:
@@ -177,9 +151,7 @@ class DA3SharpModel(nn.Module):
 
         if use_pretrained:
             assert pretrained_path is not None
-            state = _load_merged_model_state(pretrained_path)
-            missing, unexpected = self.load_state_dict(state, strict=False)
-            _log_merged_load_result(list(missing), list(unexpected), pretrained_path)
+            load_weights(self, pretrained_path)
 
 
     # -------------------------------------------------------------------------

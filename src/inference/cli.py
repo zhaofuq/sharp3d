@@ -43,7 +43,7 @@ def _parse_args() -> argparse.Namespace:
         dest="checkpoint",
         type=str,
         default=None,
-        help="Optional finetuned checkpoint path (.pt). If omitted, uses cfg.model base checkpoints.",
+        help="Inference checkpoint path (.pt). Defaults to checkpoints/sharp3d.pt.",
     )
     parser.add_argument(
         "--image",
@@ -352,7 +352,7 @@ def main() -> None:
     # Avoid falling back to uninitialized weights if setup was skipped.
     cfg = _load_config(args.config)
     if checkpoint_path is None and not Path(cfg.model.pretrained_checkpoint).is_file():
-        raise FileNotFoundError("Run python prepare.py from the repository root first.")
+        raise FileNotFoundError("Place sharp3d.pt in checkpoints/ or run python prepare.py first.")
 
     images, input_hw = _build_batch(image_paths=image_paths, device=device)
     manual_geometry = len(depth_paths) > 0
