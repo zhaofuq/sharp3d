@@ -1,0 +1,35 @@
+Copyright (C) 2026 Crysta AI SERVICES. All Rights Reserved.
+
+This repository and all source code, model integration logic, scripts,
+documentation, and related assets (collectively, the "Software") are
+owned by Crysta AI SERVICES.
+
+Permission is hereby granted to use the Software internally within your
+organization for evaluation, research, development, and deployment,
+subject to the terms below:
+
+1. You may use, copy, and modify the Software for internal purposes.
+2. You may not redistribute, sublicense, sell, publish, or otherwise
+   transfer the Software (in source or binary form) to any third party
+   without prior written permission from Crysta AI SERVICES.
+3. You may not use the name, trademarks, service marks, or logos of
+   Crysta AI SERVICES without prior written permission.
+4. You are responsible for complying with all applicable laws and
+   regulations in connection with your use of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+IN NO EVENT SHALL CRYSTA AI SERVICES BE LIABLE FOR ANY CLAIM, DAMAGES,
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+THIRD-PARTY COMPONENTS:
+
+This repository may include third-party components with separate
+copyright notices and license terms. See the file `ACKNOWLEDGEMENTS`
+for details. In case of conflict, third-party license terms apply to
+their respective components.
+-------------------------------------------------------------------------------

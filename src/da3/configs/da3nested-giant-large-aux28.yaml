@@ -1,0 +1,5 @@
+__inherit__: da3.configs.da3nested-giant-large
+
+anyview:
+  gs_head:
+    cross_view_aux_patch_stride: 28

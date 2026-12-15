@@ -1,0 +1,13 @@
+model:
+  _target_: inference.model.DA3SharpModel
+  pretrained_checkpoint: checkpoints/sharp3d.pt
+  da3_checkpoint: checkpoints/da3nested-giant-large
+  da3_model_name: da3nested-giant-large
+  sharp_checkpoint: checkpoints/sharp_2572gikvuh.pt
+  ref_view_strategy: saddle_balanced
+  da3_process_res: 960
+  da3_process_res_method: upper_bound_resize
+  da3_patch_size: 14
+  da3_normalize: true
+  gs_head_xyz_warmup_steps: 0
+  gs_head_alpha_warmup_steps: 0
