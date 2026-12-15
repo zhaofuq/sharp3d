@@ -372,7 +372,7 @@ def main() -> None:
                 non_blocking=True,
             )
             for path in extrinsics_paths
-        ]
+        ] or None
     else:
         depth = None
         intrinsics = None
