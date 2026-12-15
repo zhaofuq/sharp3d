@@ -207,6 +207,9 @@ def _align_depth_and_intrinsics_to_image(
             image_w,
             image_h,
         )
+        # Bilinear interpolation expects NCHW, including for a single HxW map.
+        if depth.ndim == 2:
+            depth = depth.unsqueeze(0)
         depth = F.interpolate(
             depth.unsqueeze(0),
             size=image_hw,
